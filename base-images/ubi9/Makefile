@@ -3,9 +3,12 @@ CONTAINER_REPOSITORY := "base-images/ubi9"
 CONTAINER_IMAGE := "ubi9"
 CONTAINER_CONTEXT := "."
 CONTAINER_MANIFEST := "./Dockerfile"
+CONTAINER_OS := "linux"
+CONTAINER_ARCH := "amd64"
 
-UPSTREAM_DIGEST_MINIMAL := "sha256:c1ae56a1bc83daad8e717c3449eb951e84baf566c94300cc6d8adbe07942cdec"
-UPSTREAM_DIGEST_MICRO := "sha256:e07e42e9fa650458e8a94d6ff19542a965e5036a8bdce72946e23e888e60201b"
+UPSTREAM_REGISTRY := "registry.access.redhat.com"
+UPSTREAM_DIGEST_MINIMAL := $$(skopeo inspect --override-os ${CONTAINER_OS} --override-arch ${CONTAINER_ARCH} docker://${UPSTREAM_REGISTRY}/ubi9-minimal:latest | jq -r .Digest)
+UPSTREAM_DIGEST_MICRO := $$(skopeo inspect --override-os ${CONTAINER_OS} --override-arch ${CONTAINER_ARCH} docker://${UPSTREAM_REGISTRY}/ubi9/ubi-micro:latest | jq -r .Digest)
 
 all: build-minimal build-micro
 
