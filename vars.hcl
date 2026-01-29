@@ -22,5 +22,9 @@ target "_common" {
 }
 
 group "default" {
-    targets = [ "ubi9" ]
+    targets = [ "ubi9", "python-builder-images" ]
+}
+
+group "test" {
+    targets = [ "python-tester" ]
 }

@@ -15,4 +15,13 @@ build: check-buildx
 	docker buildx bake \
 	--metadata-file build-metadata.json \
 	-f vars.hcl \
-	-f ./base-images/ubi9/docker-bake.hcl;
+	-f ./base-images/ubi9/docker-bake.hcl \
+	-f ./base-images/python/docker-bake.hcl;
+
+test: check-buildx
+	docker buildx bake \
+	-f vars.hcl \
+	-f ./base-images/ubi9/docker-bake.hcl \
+	-f ./base-images/python/docker-bake.hcl \
+	test;
+
